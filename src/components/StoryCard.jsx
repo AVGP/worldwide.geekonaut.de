@@ -45,6 +45,7 @@ export default function StoryCard({
   chapter,
   chapterIndex,
   totalChapters,
+  autoPlay,
   onPrev,
   onNext,
   onOpenYearPicker,
@@ -74,6 +75,11 @@ export default function StoryCard({
           {collapsed ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
         </button>
       </div>
+      {autoPlay && (
+        <div className="autoplay-track" aria-label="Auto-play progress">
+          <div key={chapter.id} className="autoplay-fill" />
+        </div>
+      )}
 
       <div className="story-body">
         <div className="advisor-row">

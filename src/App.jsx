@@ -78,7 +78,7 @@ export default function App() {
   const chapters = yearData?.chapters || [];
   const activeChapter = freeExplore ? null : chapters[chapterIdx] || null;
 
-  // Auto-play timer
+  // Auto-play timer (advances every 4.5s while active)
   useEffect(() => {
     if (!autoPlay || showYearPicker || freeExplore || chapters.length === 0) return;
     const timer = setInterval(() => {
@@ -89,9 +89,20 @@ export default function App() {
         }
         return prev + 1;
       });
-    }, 6200);
+    }, 4500);
     return () => clearInterval(timer);
   }, [autoPlay, showYearPicker, freeExplore, chapters.length]);
+
+  const handleTogglePlay = useCallback(() => {
+    setFreeExplore(false);
+    setQueriedCity(null);
+    setAutoPlay((currentlyPlaying) => {
+      if (currentlyPlaying) return false;
+      // Give immediate visual feedback: restart from chapter 0 if at end, otherwise jump to next chapter now
+      setChapterIdx((prev) => (prev >= chapters.length - 1 ? 0 : prev + 1));
+      return true;
+    });
+  }, [chapters.length]);
 
   // Keyboard navigation
   useEffect(() => {
@@ -197,11 +208,8 @@ export default function App() {
 
             <button
               className={`sc-btn ${autoPlay ? 'sc-btn-active' : ''}`}
-              onClick={() => {
-                setFreeExplore(false);
-                setAutoPlay((a) => !a);
-              }}
-              title="Auto-play Wrapped tour"
+              onClick={handleTogglePlay}
+              title={autoPlay ? 'Pause guided tour' : 'Auto-play guided chapter tour'}
             >
               {autoPlay ? <Pause size={13} /> : <Play size={13} />}
               <span className="brand-name-full">{autoPlay ? 'PAUSE' : 'PLAY'}</span>
@@ -264,13 +272,14 @@ export default function App() {
         </header>
       )}
 
-      {/* Wrapped Story Advisor Card */}
+      {/* Wrapped Story Tactical Card */}
       {!showYearPicker && !freeExplore && !loadingYear && (
         <StoryCard
           yearData={yearData}
           chapter={activeChapter}
           chapterIndex={chapterIdx}
           totalChapters={chapters.length}
+          autoPlay={autoPlay}
           onPrev={() => {
             setAutoPlay(false);
             setChapterIdx((i) => Math.max(0, i - 1));

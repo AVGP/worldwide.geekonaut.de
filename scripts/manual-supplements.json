@@ -21,7 +21,8 @@
     "DrakePassage": { "lat": -58.65, "lng": -64.60 },
     "SouthShetlands": { "lat": -62.9961, "lng": -60.4953 },
     "LemaireChannel": { "lat": -65.0791, "lng": -64.0392 },
-    "AntarcticCircle": { "lat": -66.8720, "lng": -66.7940 }
+    "AntarcticCircle": { "lat": -66.8720, "lng": -66.7940 },
+    "Tokyo": { "lat": 35.6762, "lng": 139.6503 }
   },
   "trips": [
     {
@@ -168,6 +169,14 @@
         { "place": "AntarcticCircle", "start": "2024-03-21T10:00:00Z", "end": "2024-03-23T14:00:00Z", "visits": 8 },
         { "place": "SouthShetlands", "start": "2024-03-24T08:00:00Z", "end": "2024-03-25T10:00:00Z", "visits": 3 }
       ]
+    },
+    {
+      "label": "Zurich <-> Tokyo flights (Nov 24 – Dec 1, 2019)",
+      "legs": [
+        { "from": "Zurich", "to": "Tokyo", "mode": "FLYING", "date": "2019-11-24" },
+        { "from": "Tokyo", "to": "Zurich", "mode": "FLYING", "date": "2019-12-01" }
+      ],
+      "stays": []
     }
   ]
 }
